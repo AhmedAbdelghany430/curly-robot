@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#print-btn{
+  padding:10px 20px;
+  background:#667eea;
+  color:white;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+  margin-top:15px;
+}
+.invoice{
+  max-width:700px;
+  margin:20px auto;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+.invoice h2{text-align:center;}
+.invoice p{margin:5px 0;}
+</style>
+</head>
+<body>
+
+<script>
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if(!currentUser){
+  window.location.href="login.html";
+}
+</script>
+
+<header>
+<h1>Checkout & Invoice</h1>
+<a href="cart.html">Back</a>
+<button onclick="logout()">Logout</button>
+</header>
+
+<section class="invoice" id="invoice">
+</section>
+
+<button id="print-btn">Print Invoice</button>
+
+<script src="products.js"></script>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let invoiceDiv = document.getElementById("invoice");
+
+// حساب الفاتورة
+let subtotal = 0;
+let html = `<h2>Invoice</h2>`;
+html += `<p><strong>Customer:</strong> ${currentUser.name}</p>`;
+html += `<p><strong>Email:</strong> ${currentUser.email}</p><hr>`;
+
+cart.forEach(item => {
+  subtotal += item.price;
+  html += `<p>${item.name} - $${item.price.toFixed(2)}</p>`;
+});
+
+let discount = subtotal * 0.10;
+let total = subtotal - discount;
+
+html += `<hr>
+<p>Subtotal: $${subtotal.toFixed(2)}</p>
+<p>Discount (10%): -$${discount.toFixed(2)}</p>
+<h3>Total: $${total.toFixed(2)}</h3>`;
+
+invoiceDiv.innerHTML = html;
+
+// زر الطباعة
+document.getElementById("print-btn").addEventListener("click", function(){
+  window.print();
+});
+
+// Logout function
+function logout(){
+  localStorage.removeItem("currentUser");
+  window.location.href="login.html";
+}
+</script>

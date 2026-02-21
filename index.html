@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title> reda Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if(!currentUser){
+window.location.href="login.html";
+}
+</script>
+
+<header>
+<h1>reda Store</h1>
+<div>
+<a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+<button onclick="logout()">Logout</button>
+</div>
+</header>
+<section id="categories" class="categories"></section>
+<section id="products" class="products"></section>
+
+<section id="products" class="products"></section>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

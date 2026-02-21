@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center">Login</h2>
+
+<section style="max-width:400px;margin:40px auto;">
+<form id="login-form">
+<input type="email" id="email" placeholder="Email" required><br><br>
+<input type="password" id="password" placeholder="Password" required><br><br>
+<button type="submit">Login</button>
+</form>
+<p>Don't have account? <a href="register.html">Register</a></p>
+</section>
+
+<script>
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+if(currentUser){
+window.location.href="index.html";
+}
+
+document.getElementById("login-form").addEventListener("submit",function(e){
+e.preventDefault();
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+let user=users.find(u=>u.email===email&&u.password===password);
+
+if(user){
+localStorage.setItem("currentUser",JSON.stringify(user));
+window.location.href="index.html";
+}else{
+alert("Invalid Email or Password");
+}
+});
+</script>
+
+</body>
+</html>
